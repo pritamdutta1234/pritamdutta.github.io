@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pritam Dutta – Physics Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(to bottom right, #f8fafc, #eef2f7);
+  color: #1f2937;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  width: 100%;
+  top: 0;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(8px);
+  padding: 15px 0;
+  border-bottom: 1px solid #e5e7eb;
+  z-index: 1000;
+}
+nav a {
+  margin: 0 18px;
+  text-decoration: none;
+  color: #374151;
+  font-weight: 500;
+  transition: 0.3s;
+}
+nav a:hover {
+  color: #2563eb;
+}
+
+/* HERO */
+header {
+  padding: 140px 20px 60px;
+}
+header img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  animation: float 4s ease-in-out infinite;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+h1 {
+  margin: 20px 0 5px;
+  font-size: 2.7rem;
+  font-weight: 600;
+}
+.subtitle {
+  font-size: 1.1rem;
+  color: #6b7280;
+  margin-bottom: 20px;
+}
+
+/* LINKS */
+.links a {
+  margin: 0 10px;
+  text-decoration: none;
+  font-weight: 500;
+  color: #2563eb;
+  transition: 0.3s;
+}
+.links a:hover {
+  letter-spacing: 1px;
+}
+
+/* SECTIONS */
+.section {
+  max-width: 850px;
+  margin: 80px auto;
+  padding: 0 20px;
+  text-align: left;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s ease;
+}
+.section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.section h2 {
+  margin-bottom: 15px;
+  font-size: 1.8rem;
+  border-bottom: 2px solid #2563eb;
+  display: inline-block;
+  padding-bottom: 5px;
+}
+
+ul {
+  padding-left: 20px;
+}
+li {
+  margin-bottom: 8px;
+}
+
+/* CARD STYLE */
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+  margin-bottom: 20px;
+  transition: 0.3s;
+}
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.08);
+}
+
+/* FOOTER */
+footer {
+  padding: 30px;
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a href="#about">About</a>
+  <a href="#research">Research</a>
+  <a href="#projects">Projects</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<header>
+  <img src="https://via.placeholder.com/150" alt="Pritam Dutta">
+  <h1>Pritam Dutta</h1>
+  <p class="subtitle">
+    Physics Student | Computational Simulation | Space Systems Engineering
+  </p>
+  <div class="links">
+    <a href="https://github.com/yourusername" target="_blank">GitHub</a>
+    <a href="https://linkedin.com/in/yourprofile" target="_blank">LinkedIn</a>
+    <a href="mailto:your-email@example.com">Email</a>
+  </div>
+</header>
+
+<div id="about" class="section">
+  <h2>About Me</h2>
+  <div class="card">
+    <p>
+      I am interested in computational physics, detector simulations, and 
+      small spacecraft systems. My focus is on building strong numerical 
+      foundations while contributing to research-driven scientific projects.
+    </p>
+  </div>
+</div>
+
+<div id="research" class="section">
+  <h2>Research Interests</h2>
+  <div class="card">
+    <ul>
+      <li>Detector simulations and modeling</li>
+      <li>Numerical methods in physics</li>
+      <li>Embedded systems for instrumentation</li>
+      <li>Rocket propulsion and small satellite systems</li>
+    </ul>
+  </div>
+</div>
+
+<div id="projects" class="section">
+  <h2>Selected Projects</h2>
+
+  <div class="card">
+    <strong>Detector Simulation Project</strong>
+    <p>Simulation-based analysis for developing computational research skills.</p>
+  </div>
+
+  <div class="card">
+    <strong>Rocket Motor Development</strong>
+    <p>Design and testing of experimental propulsion systems.</p>
+  </div>
+
+  <div class="card">
+    <strong>Flight Computer (STM-32)</strong>
+    <p>Embedded telemetry and control system for rocket applications.</p>
+  </div>
+</div>
+
+<div id="contact" class="section">
+  <h2>Contact</h2>
+  <div class="card">
+    <p>Email: your-email@example.com</p>
+    <p>GitHub: github.com/yourusername</p>
+  </div>
+</div>
+
+<footer>
+  © 2026 Pritam Dutta — Academic Portfolio
+</footer>
+
+<script>
+const sections = document.querySelectorAll('.section');
+
+window.addEventListener('scroll', () => {
+  const triggerBottom = window.innerHeight * 0.85;
+
+  sections.forEach(section => {
+    const sectionTop = section.getBoundingClientRect().top;
+    if(sectionTop < triggerBottom){
+      section.classList.add('visible');
+    }
+  });
+});
+</script>
+
+</body>
+</html>
